@@ -75,6 +75,8 @@ python3 -m http.server 8080
 
 ## 🧪 Testing
 
+> ℹ️ The PWA and end-to-end tests need Playwright and Chromium on a supported computer.
+
 ```bash
 npm run test:logic
 npm run test:e2e
