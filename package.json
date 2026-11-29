@@ -1,0 +1,12 @@
+{
+  "name": "loki-feast",
+  "version": "1.0.0",
+  "description": "LOKI_FEAST - family recipe, planner, pantry and cooking app. Created by LOKESH B.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 8080",
+    "build": "python3 build.py pwa",
+    "test:logic": "node tests/logic.test.js",
+    "test:e2e": "node tests/e2e-core.js && node tests/e2e-deep.js"
+  }
+}

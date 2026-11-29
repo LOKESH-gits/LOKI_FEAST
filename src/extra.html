@@ -1,0 +1,16 @@
+<style>
+.lnk{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.lnk:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.rc .lnk::after{content:"";position:absolute;inset:0;z-index:1}
+.rc .heart{z-index:3}
+.pn{animation:pop .45s}
+@media(max-width:560px){.hide-s{display:none}}
+.pl img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chip{white-space:normal;text-align:left;max-width:100%;padding-block:6px;height:auto}
+.chips.scroll .chip{white-space:nowrap}
+.cta .btn{white-space:normal;text-align:center}
+.strip{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+@media(max-width:700px){.strip{grid-template-columns:1fr;justify-items:start}}
+@media(max-width:420px){.hdr .btn-a{display:none}.wm{font-size:1.2rem}.brand svg.lg{width:36px;height:36px}.hdr .wrap{gap:8px}}
+@media(min-width:1100px) and (max-width:1400px){.nav a{padding:10px 9px}.nav a>svg{display:none}.hdr .btn-a .hide-s{display:none}.hdr .btn-a{padding:0 14px}}
+</style>
