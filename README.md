@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="./assets/loki-feast-hero.svg" width="100%"
+       alt="LOKI_FEAST. Plan Better. Cook Smarter. Enjoy Every Bite. Created by LOKESH B">
+</p>
+
 # LOKI_FEAST — Created by LOKESH B
 
 Family recipe app with a weekly planner, pantry matching, shopping lists and a step-by-step cooking mode.

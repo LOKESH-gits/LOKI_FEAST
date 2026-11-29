@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+<title id="t">LOKI_FEAST</title>
+<desc id="d">Plan Better. Cook Smarter. Enjoy Every Bite. Created by LOKESH B</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17120f"/><stop offset="1" stop-color="#0b0d0c"/></linearGradient>
+<linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad42"/><stop offset="1" stop-color="#f0600f"/></linearGradient>
+<radialGradient id="og"><stop offset=".45" stop-color="#ff7a1a" stop-opacity=".65"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+<radialGradient id="eg"><stop stop-color="#10b981" stop-opacity=".6"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+<linearGradient id="sh"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="cutlery"><path d="M-35-48V-17Q-35-5-26-2L-28 45Q-28 52-21 52T-14 45L-16-2Q-7-5-7-17V-48H-12V-20H-17V-48H-25V-20H-30V-48Z"/><path d="M23-50C10-50 5-35 5-24S11-3 19 0L16 45Q16 52 23 52T30 45L27 0C35-3 41-13 41-24S36-50 23-50Z"/></g>
+<clipPath id="cc"><use href="#cutlery"/></clipPath>
+</defs>
+<style>
+text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}
+.spark{fill:#ffc46b;opacity:.55}
+.glow{opacity:.65}.eglow{opacity:.6}.shine{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.glow,.eglow,.spark,.pill{transform-box:fill-box;transform-origin:center}
+.glow{animation:breathe 4s ease-in-out infinite}
+.eglow{animation:emerald 4s ease-in-out infinite}
+.pill{animation:pulse 4s ease-in-out infinite}
+.spark{animation:twinkle 4s ease-in-out infinite}
+.shine{animation:shine 8s ease-in-out infinite}
+.head{animation:head 8s cubic-bezier(.22,.61,.36,1) infinite}
+.w1{animation:w1 8s ease infinite}.w2{animation:w2 8s ease infinite}.w3{animation:w3 8s ease infinite}
+.sig{animation:sig 8s ease infinite}
+}
+@keyframes breathe{0%,100%{opacity:.4;transform:scale(.94)}50%{opacity:.85;transform:scale(1.05)}}
+@keyframes emerald{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:translateY(0) scale(.85) rotate(0deg)}50%{opacity:.8;transform:translateY(-5px) scale(1) rotate(12deg)}}
+@keyframes shine{0%,25%{opacity:1;transform:translateX(0)}50%{opacity:1;transform:translateX(190px)}50.1%,100%{opacity:0;transform:translateX(190px)}}
+@keyframes head{0%{opacity:0;transform:translateY(14px)}15%,92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+@keyframes w1{0%,12%{fill-opacity:0}22%,92%{fill-opacity:1}100%{fill-opacity:0}}
+@keyframes w2{0%,19%{fill-opacity:0}29%,92%{fill-opacity:1}100%{fill-opacity:0}}
+@keyframes w3{0%,26%{fill-opacity:0}36%,92%{fill-opacity:1}100%{fill-opacity:0}}
+@keyframes sig{0%,38%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+</style>
+<rect width="1200" height="420" rx="24" fill="url(#bg)"/>
+<rect x="1" y="1" width="1198" height="418" rx="23" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+<g transform="translate(92 82) scale(1.0)"><path class="spark" style="animation-delay:0s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g><g transform="translate(1100 70) scale(0.8)"><path class="spark" style="animation-delay:-1.3s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g><g transform="translate(1128 300) scale(0.6)"><path class="spark" style="animation-delay:-2.6s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g><g transform="translate(70 330) scale(0.7)"><path class="spark" style="animation-delay:-3.1s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g><g transform="translate(352 66) scale(0.55)"><path class="spark" style="animation-delay:-0.7s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g><g transform="translate(985 205) scale(0.5)"><path class="spark" style="animation-delay:-2.0s" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z"/></g>
+<g transform="translate(210 210)">
+<circle class="glow" r="150" fill="url(#og)"/>
+<circle r="96" fill="url(#or)"/>
+<circle r="82" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+<use href="#cutlery" fill="#fff8ef"/>
+<g clip-path="url(#cc)"><g transform="translate(-95 0) skewX(-18)"><rect class="shine" x="-25" y="-65" width="34" height="130" fill="url(#sh)"/></g></g>
+</g>
+<g class="head"><text x="385" y="178" font-size="100" font-weight="800" fill="#fff8ef" textLength="700" lengthAdjust="spacingAndGlyphs">LOKI_FEAST</text></g>
+<text x="388" y="238" font-size="31" fill="#e8d9ca" textLength="700" lengthAdjust="spacingAndGlyphs"><tspan class="w1">Plan Better. </tspan><tspan class="w2">Cook Smarter. </tspan><tspan class="w3">Enjoy Every Bite.</tspan></text>
+<ellipse class="eglow" cx="558" cy="304" rx="215" ry="55" fill="url(#eg)"/>
+<g class="pill"><rect x="388" y="276" width="340" height="56" rx="28" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/><text x="558" y="313" text-anchor="middle" font-size="25" font-weight="600" fill="#ecfdf5">Created by LOKESH B</text></g>
+<text class="sig" x="1148" y="380" text-anchor="end" font-size="28" font-weight="700" style="font-family:Consolas,Menlo,monospace" fill="#ffad42">&lt;LB/&gt;</text>
+</svg>
