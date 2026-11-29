@@ -1,0 +1,50 @@
+name: LOKI_FEAST Tests
+
+on:
+  push:
+    branches: [main, creator-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Build application
+        run: npm run build
+
+      - name: Logic tests
+        run: npm run test:logic
+
+      - name: Core browser tests
+        run: node tests/e2e-core.js
+
+      - name: Deep browser tests
+        run: node tests/e2e-deep.js
+
+      - name: PWA tests
+        run: node tests/pwa.test.js
