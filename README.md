@@ -92,3 +92,59 @@ node tests/pwa.test.js
 **Created with ❤️ by LOKESH B**  `<LB/>`
 
 ⭐ **If you like LOKI_FEAST, give this repository a star!**
+
+---
+
+## 🎨 Creator Studio
+
+**[Open LOKI_FEAST Creator Studio](https://loki-feast.netlify.app/creator/)**
+
+Creator Studio connects LOKI_FEAST with the LOKI_AUTH backend.
+
+Authorized creators can:
+- Sign in and verify Creator access.
+- Save recipes as drafts.
+- Publish recipes to the public Feast API.
+- Manage published recipes and collections.
+- Publish creator profile information.
+
+### Public recipe synchronization
+
+Published recipes are retrieved from LOKI_AUTH and merged into the main LOKI_FEAST recipe catalogue.
+
+- Built-in and locally created recipes are preserved.
+- Existing recipe IDs are checked to avoid duplicates.
+- Published recipe details, ingredients, steps and HTTPS photo URLs are synchronized.
+- Remote recipes are refreshed from the public API.
+
+### Photo requirements
+
+Local Base64/device photos remain available to the local application. Remote publishing requires an HTTPS image URL accepted by LOKI_AUTH.
+
+### Authentication architecture
+
+The Netlify same-origin proxy forwards:
+
+`/auth-api/*`
+
+to:
+
+`https://loki-auth.onrender.com/api/:splat`
+
+The LOKI_AUTH Render deployment must include `https://loki-feast.netlify.app` in `TRUSTED_ORIGINS`, while preserving other required origins.
+
+---
+
+## 📁 Creator Integration Files
+
+| File | Purpose |
+|---|---|
+| `creator/index.html` | Creator Studio interface |
+| `src/integration.js` | LOKI_AUTH authentication and publishing integration |
+| `netlify.toml` | Static hosting and same-origin API proxy |
+| `CREATOR_INTEGRATION_NOTES.md` | Integration and deployment documentation |
+
+Rebuild after changing source files:
+
+```bash
+python3 build.py pwa

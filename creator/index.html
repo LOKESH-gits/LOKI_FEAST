@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11120f">
+<title>Creator Studio — LOKI_FEAST</title>
+<style>
+:root{color-scheme:dark;--bg:#11120f;--panel:#1b1d18;--line:#34372e;--ink:#f4f0e5;--muted:#aaa99b;--accent:#d9a85b;--red:#ef7777;--green:#9bd49b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#34301f 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,20px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#11120fee;backdrop-filter:blur(16px);z-index:2}
+.brand{font-weight:900;letter-spacing:.08em}.brand b{color:var(--accent)}a{color:var(--accent)}
+main{width:min(1100px,92vw);margin:42px auto}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:800}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:10px 0}h2{margin:0 0 16px}p{color:var(--muted)}
+.panel{background:#1b1d18eF;border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 18px 60px #0003}
+.login{max-width:470px;margin:7vh auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:13px 14px;background:#10110e;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit}
+textarea{min-height:100px;resize:vertical}button{border:0;border-radius:10px;padding:12px 17px;background:var(--accent);color:#21190d;font-weight:800;cursor:pointer}
+button.secondary{background:#303329;color:var(--ink);border:1px solid var(--line)}button.danger{background:#4b2927;color:#ffd5d0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:10px;background:#2b2b21;color:#e9d7ae;margin:14px 0}.status{min-height:24px;color:var(--green);margin-top:12px}.error{color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button{background:#292b24;color:var(--ink)}.tabs button.active{background:var(--accent);color:#21190d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.item{padding:15px;border:1px solid var(--line);border-radius:12px;background:#141510}.item strong{display:block}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{margin:28px auto}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>&lt;LB/&gt;</b> LOKI_FEAST <span class="muted">/ CREATOR STUDIO</span></div><a href="/">← Back to Feast</a></header>
+<main>
+<section id="login" class="panel login">
+  <div class="eyebrow">Creator access</div>
+  <h1>Make something<br>worth sharing.</h1>
+  <p>Sign in with your LOKI_AUTH account. Only accounts granted the creator role can enter this studio.</p>
+  <form id="loginForm">
+    <label for="identifier">Email or username</label>
+    <input id="identifier" name="identifier" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <label><input id="remember" type="checkbox" style="width:auto"> Keep me signed in</label>
+    <div class="actions"><button type="submit">Sign in to Creator Studio</button></div>
+  </form>
+  <div id="loginStatus" class="status" role="status"></div>
+</section>
+
+<section id="studio" class="hidden">
+  <div class="eyebrow">LOKI_FEAST / PRIVATE WORKSPACE</div>
+  <h1>Creator Studio</h1>
+  <p id="welcome">Your publishing workspace.</p>
+  <div class="actions"><button class="secondary" id="reload">Refresh published content</button><button class="danger" id="logout">Sign out</button></div>
+  <div class="notice">This portal only displays content returned by the published-content endpoints. The current API does not expose a creator-only list of drafts, so keep your draft IDs safely. Saving a recipe or collection with the same ID updates it.</div>
+  <div class="tabs">
+    <button class="active" data-tab="recipe">Recipe</button>
+    <button data-tab="collection">Collection</button>
+    <button data-tab="profile">Creator profile</button>
+    <button data-tab="published">Published content</button>
+  </div>
+
+  <section class="panel tab" id="tab-recipe">
+    <h2>Recipe publisher</h2>
+    <p>Create or update a recipe. Use a lowercase ID with letters, numbers and hyphens, such as <code>spicy-paneer-wrap</code>.</p>
+    <form id="recipeForm">
+      <div class="grid">
+        <div><label>Recipe ID</label><input id="r-id" required pattern="[a-z0-9][a-z0-9-]{0,79}" placeholder="my-recipe-id"></div>
+        <div><label>Recipe title</label><input id="r-title" maxlength="100" required></div>
+        <div><label>Cuisine</label><input id="r-cuisine" maxlength="60" required placeholder="Indian"></div>
+        <div><label>Difficulty</label><input id="r-diff" maxlength="30" required placeholder="Easy"></div>
+        <div><label>Preparation minutes</label><input id="r-prep" type="number" min="0" max="1440" value="10"></div>
+        <div><label>Cooking minutes</label><input id="r-cook" type="number" min="0" max="1440" value="15"></div>
+        <div><label>Servings</label><input id="r-servings" type="number" min="1" max="100" value="2"></div>
+        <div><label>Creator/byline</label><input id="r-by" maxlength="60" placeholder="LOKESH B"></div>
+      </div>
+      <label>Description</label><textarea id="r-desc" maxlength="600" required></textarea>
+      <label>Categories (comma separated)</label><input id="r-cats" placeholder="Dinner, Vegetarian">
+      <label>Ingredients (one per line: quantity | unit | name)</label>
+      <textarea id="r-ings" placeholder="200 | g | paneer&#10;1 | tbsp | oil" required></textarea>
+      <label>Steps (one step per line)</label><textarea id="r-steps" required></textarea>
+      <label>Photo URL (optional; HTTPS URL only)</label><input id="r-photo" type="url" placeholder="https://...">
+      <label>Creator note</label><textarea id="r-note" maxlength="1000"></textarea>
+      <label>Publishing status</label><select id="r-status"><option value="draft">Save as draft</option><option value="published">Publish now</option></select>
+      <div class="actions"><button type="submit">Save recipe</button><button type="button" class="secondary" id="clearRecipe">Clear form</button></div>
+    </form>
+    <div id="recipeStatus" class="status" role="status"></div>
+  </section>
+
+  <section class="panel tab hidden" id="tab-collection">
+    <h2>Collection publisher</h2>
+    <p>Collection IDs use the same lowercase format. Add recipe IDs separated by commas.</p>
+    <form id="collectionForm">
+      <label>Collection ID</label><input id="c-id" required pattern="[a-z0-9][a-z0-9-]{0,79}">
+      <label>Collection name</label><input id="c-name" maxlength="100" required>
+      <label>Description</label><textarea id="c-desc" maxlength="600"></textarea>
+      <label>Recipe IDs (comma separated)</label><input id="c-ids" placeholder="recipe-one, recipe-two">
+      <label>Status</label><select id="c-status"><option value="draft">Save as draft</option><option value="published">Publish now</option></select>
+      <div class="actions"><button type="submit">Save collection</button></div>
+    </form>
+    <div id="collectionStatus" class="status" role="status"></div>
+  </section>
+
+  <section class="panel tab hidden" id="tab-profile">
+    <h2>Creator profile</h2>
+    <form id="profileForm">
+      <label>Display name</label><input id="p-name" maxlength="100" required>
+      <label>Role / tagline</label><input id="p-role" maxlength="100">
+      <label>Introduction</label><textarea id="p-intro" maxlength="1000"></textarea>
+      <label>Food philosophy</label><textarea id="p-philosophy" maxlength="1000"></textarea>
+      <label>Why you create</label><textarea id="p-why" maxlength="1000"></textarea>
+      <label>Photo URL (optional; HTTPS URL only)</label><input id="p-photo" type="url">
+      <div class="actions"><button type="submit">Save creator profile</button></div>
+    </form>
+    <div id="profileStatus" class="status" role="status"></div>
+  </section>
+
+  <section class="panel tab hidden" id="tab-published">
+    <h2>Published content</h2>
+    <p>These are the public records currently returned by the API. Drafts are not listed by this endpoint.</p>
+    <div id="publishedList" class="cards"><p>Loading…</p></div>
+    <div id="publishedStatus" class="status" role="status"></div>
+  </section>
+</section>
+</main>
+<footer>LOKESH B · &lt;LB/&gt; · LOKI_FEAST Creator Studio</footer>
+<script>
+(() => {
+'use strict';
+const API='/auth-api';
+const $=id=>document.getElementById(id);
+let csrf=null;
+const msg=(id,text,bad=false)=>{const el=$(id);el.textContent=text;el.className='status'+(bad?' error':'')};
+async function getCsrf(){
+  const r=await fetch(API+'/csrf',{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+  const j=await r.json();
+  if(!r.ok||!j.success||typeof j.data?.token!=='string')throw Error(j.message||'Could not establish a secure session.');
+  csrf=j.data.token;return csrf;
+}
+async function request(path,options={}){
+  const method=(options.method||'GET').toUpperCase(),headers={Accept:'application/json'};
+  if(options.body!==undefined)headers['Content-Type']='application/json';
+  if(!['GET','HEAD','OPTIONS'].includes(method)){headers['X-CSRF-Token']=await getCsrf();}
+  const r=await fetch(API+path,{method,credentials:'same-origin',cache:'no-store',headers,body:options.body===undefined?undefined:JSON.stringify(options.body)});
+  let j;try{j=await r.json()}catch{throw Error('The server returned an invalid response.')}
+  if(!r.ok||j.success!==true){const e=Error(j.message||j.error?.message||'Request failed.');e.status=r.status;throw e}
+  return j;
+}
+async function verifyCreator(){
+  const j=await request('/creator/me'),creator=j.data?.creator;
+  if(!creator||creator.role!=='creator')throw Error('This account does not have LOKI_FEAST Creator access.');
+  return creator;
+}
+function showStudio(user,creator){
+  $('login').classList.add('hidden');$('studio').classList.remove('hidden');
+  $('welcome').textContent='Signed in'+(user?.username?' as '+user.username:'')+'. Creator access verified.';
+  loadPublished();
+}
+async function restore(){
+  try{
+    const j=await request('/auth/me'),user=j.data?.user;
+    if(!user)return;
+    const creator=await verifyCreator();showStudio(user,creator);
+  }catch(e){if(e.status!==401)msg('loginStatus',e.message,true)}
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();msg('loginStatus','Signing in…');
+  try{
+    await request('/auth/login',{method:'POST',body:{identifier:$('identifier').value.trim(),password:$('password').value,remember:$('remember').checked}});
+    csrf=null;
+    const creator=await verifyCreator();
+    showStudio(null,creator);
+    $('password').value='';
+  }catch(err){
+    try{await request('/auth/logout',{method:'POST'})}catch{}
+    msg('loginStatus',err.message,true);
+  }
+});
+$('logout').addEventListener('click',async()=>{
+  try{await request('/auth/logout',{method:'POST'})}catch(e){msg('publishedStatus','Sign-out response: '+e.message,true)}
+  csrf=null;$('studio').classList.add('hidden');$('login').classList.remove('hidden');msg('loginStatus','You have signed out.');
+});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab));
+}));
+function clearRecipe(){['r-id','r-title','r-cuisine','r-diff','r-desc','r-cats','r-ings','r-steps','r-photo','r-note','r-by'].forEach(id=>$(id).value='');$('r-prep').value=10;$('r-cook').value=15;$('r-servings').value=2;$('r-status').value='draft'}
+$('clearRecipe').addEventListener('click',clearRecipe);
+$('recipeForm').addEventListener('submit',async e=>{
+  e.preventDefault();msg('recipeStatus','Saving recipe…');
+  try{
+    const id=$('r-id').value.trim(),photo=$('r-photo').value.trim();
+    if(photo&&!photo.startsWith('https://'))throw Error('Photo must be an HTTPS URL.');
+    const ings=$('r-ings').value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{
+      const p=line.split('|').map(x=>x.trim());if(p.length!==3)throw Error('Each ingredient must use: quantity | unit | name');
+      const qty=Number(p[0]);if(!Number.isFinite(qty)||qty<0)throw Error('Ingredient quantity must be a valid non-negative number.');
+      return {qty,unit:p[1],name:p[2]};
+    });
+    const steps=$('r-steps').value.split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({t}));
+    const cats=$('r-cats').value.split(',').map(x=>x.trim()).filter(Boolean);
+    if(!ings.length||!steps.length)throw Error('Add at least one ingredient and one step.');
+    const recipe={id,title:$('r-title').value.trim(),desc:$('r-desc').value.trim(),cuisine:$('r-cuisine').value.trim(),prep:Number($('r-prep').value),cook:Number($('r-cook').value),servings:Number($('r-servings').value),diff:$('r-diff').value.trim(),by:$('r-by').value.trim()||'LOKESH B',note:$('r-note').value.trim(),photo,cats,ings,steps,art:{kind:'editorial',cols:['#d9a85b','#25271f']},pop:0,created:Date.now()};
+    const j=await request('/feast/recipes/'+encodeURIComponent(id),{method:'PUT',body:{recipe,status:$('r-status').value}});
+    msg('recipeStatus',j.message||'Recipe saved successfully.');
+    loadPublished();
+  }catch(err){msg('recipeStatus',err.message,true)}
+});
+$('collectionForm').addEventListener('submit',async e=>{
+  e.preventDefault();msg('collectionStatus','Saving collection…');
+  try{
+    const id=$('c-id').value.trim();
+    const collection={id,name:$('c-name').value.trim(),desc:$('c-desc').value.trim(),ids:$('c-ids').value.split(',').map(x=>x.trim()).filter(Boolean)};
+    const j=await request('/feast/collections/'+encodeURIComponent(id),{method:'PUT',body:{collection,status:$('c-status').value}});
+    msg('collectionStatus',j.message||'Collection saved successfully.');loadPublished();
+  }catch(err){msg('collectionStatus',err.message,true)}
+});
+$('profileForm').addEventListener('submit',async e=>{
+  e.preventDefault();msg('profileStatus','Saving profile…');
+  try{
+    const photo=$('p-photo').value.trim();if(photo&&!photo.startsWith('https://'))throw Error('Photo must be an HTTPS URL.');
+    const profile={name:$('p-name').value.trim(),role:$('p-role').value.trim(),intro:$('p-intro').value.trim(),philosophy:$('p-philosophy').value.trim(),why:$('p-why').value.trim(),photo};
+    const j=await request('/feast/profile',{method:'PUT',body:{profile}});
+    msg('profileStatus',j.message||'Creator profile saved.');
+    loadPublished();
+  }catch(err){msg('profileStatus',err.message,true)}
+});
+async function loadPublished(){
+  const target=$('publishedList');if(!target)return;target.textContent='Loading published content…';
+  try{
+    const [r,c,p]=await Promise.all([request('/feast/recipes'),request('/feast/collections'),request('/feast/profile')]);
+    const recipes=r.data?.recipes||[],collections=c.data?.collections||[],profile=p.data?.profile;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const cards=[
+      ...recipes.map(x=>`<article class="item"><strong>${esc(x.title||x.id)}</strong><div class="muted">Recipe · ${esc(x.id)}</div></article>`),
+      ...collections.map(x=>`<article class="item"><strong>${esc(x.name||x.id)}</strong><div class="muted">Collection · ${esc(x.id)}</div></article>`),
+      ...(profile?[`<article class="item"><strong>${esc(profile.name||'Creator profile')}</strong><div class="muted">Published creator profile</div></article>`]:[])
+    ];
+    target.innerHTML=cards.join('')||'<p>No published content returned yet.</p>';
+    msg('publishedStatus',`${recipes.length} published recipes · ${collections.length} published collections · ${profile?'profile available':'no profile returned'}.`);
+    if(profile){$('p-name').value=profile.name||'';$('p-role').value=profile.role||'';$('p-intro').value=profile.intro||'';$('p-philosophy').value=profile.philosophy||'';$('p-why').value=profile.why||'';$('p-photo').value=profile.photo||''}
+  }catch(err){target.textContent='Could not load published content.';msg('publishedStatus',err.message,true)}
+}
+$('reload').addEventListener('click',loadPublished);
+restore();
+})();
+</script>
+</body>
+</html>

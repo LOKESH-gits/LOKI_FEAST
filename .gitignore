@@ -1,2 +1,14 @@
 # Local Netlify folder
 .netlify
+
+# Node dependencies
+node_modules/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]

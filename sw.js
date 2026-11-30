@@ -1,6 +1,6 @@
 /* LOKI_FEAST service worker: app shell is cached on first visit so the app opens offline.
    Bump VERSION whenever index.html changes so installed copies refresh. */
-const VERSION='loki-feast-v3-food-photos';
+const VERSION='loki-feast-v4-creator-auth';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./assets/dishes/masala-dosa.webp','./assets/dishes/idli-sambar.webp','./assets/dishes/veg-biryani.webp','./assets/dishes/paneer-butter-masala.webp','./assets/dishes/lemon-rice.webp','./assets/dishes/chicken-curry.webp','./assets/dishes/spaghetti-pomodoro.webp','./assets/dishes/pancakes.webp','./assets/dishes/vegetable-soup.webp','./assets/dishes/chocolate-cake.webp','./assets/dishes/dal-tadka.webp','./assets/dishes/aloo-paratha.webp','./assets/dishes/ven-pongal.webp','./assets/dishes/chicken-tikka.webp','./assets/dishes/curd-rice.webp','./assets/dishes/rava-kesari.webp','./assets/dishes/extra-dessert-gallery.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

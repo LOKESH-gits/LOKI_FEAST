@@ -357,4 +357,4 @@ function boot(){
   setTimeout(()=>{const s=$('#splash');if(s)s.remove()},REDUCE?0:1900);
   if(!Store.persistent)setTimeout(()=>toast('Browser storage is blocked here, so changes will not survive a refresh.','bad'),2300);
 }
-window.LF={get S(){return S},boot};
+window.LF={get S(){return S},boot,save:persistNow};
